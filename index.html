@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <!-- Message container for winner/draw messages -->
+    <div class="msg-container hide">
+      <p id="msg">Winner</p>
+      <button id="new-btn">New Game</button>
+    </div>
+
+    <main>
+      <h1>Tic Tac Toe</h1>
+
+      <!-- Mode Selection -->
+      <div class="mode-selection">
+        <button id="pvp-mode-btn">Player vs. Player</button>
+        <button id="pvb-mode-btn">Player vs. Bot</button>
+      </div>
+
+      <!-- Scoreboard -->
+      <div class="scoreboard">
+        <div>Player O: <span id="player-o-score-display">0</span></div>
+        <div><span id="player-x-label">Player X</span>: <span id="player-x-score-display">0</span></div>
+      </div>
+
+      <div class="container">
+        <div class="game">
+          <!-- Winning line element -->
+          <div id="winning-line" class="winning-line hide-line"></div>
+          <!-- Tic Tac Toe game boxes -->
+          <button class="box"></button>
+          <button class="box"></button>
+          <button class="box"></button>
+          <button class="box"></button>
+          <button class="box"></button>
+          <button class="box"></button>
+          <button class="box"></button>
+          <button class="box"></button>
+          <button class="box"></button>
+        </div>
+      </div>
+      <!-- Game control buttons -->
+      <button id="reset-game-btn">Reset Game</button>
+      <button id="reset-scores-btn">Reset Scores</button>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

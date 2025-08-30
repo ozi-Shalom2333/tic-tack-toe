@@ -1,0 +1,363 @@
+/* General Reset and Body Styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Include padding and border in the element's total width and height */
+  font-family: "Inter", sans-serif; /* Set a modern font */
+}
+
+body {
+  background-color: #e0f2f7; /* Light blue background for a fresh look */
+  text-align: center;
+  display: flex; /* Use flexbox for overall layout */
+  flex-direction: column; /* Stack elements vertically */
+  min-height: 100vh; /* Full viewport height */
+  justify-content: center; /* Center content vertically */
+  align-items: center; /* Center content horizontally */
+  color: #333; /* Darker text color */
+}
+
+/* Message Container Styling */
+.msg-container {
+  height: 20vmin; /* Adjusted height for message container */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px; /* Space between message and game */
+  transition: all 0.5s ease-in-out; /* Smooth transition for hide class */
+  opacity: 1; /* Default visible */
+  visibility: visible;
+}
+
+.msg-container.hide {
+  opacity: 0; /* Fade out effect */
+  visibility: hidden; /* Hide from screen readers and pointer events */
+  height: 0; /* Collapse height when hidden */
+  margin-bottom: 0;
+}
+
+#msg {
+  font-size: 6vmin; /* Adjusted font size for message */
+  color: #00796b; /* Teal color for winner message */
+  font-weight: 700;
+  margin-bottom: 15px; /* Space between message and new game button */
+}
+
+/* Main Game Layout */
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px; /* Space between elements in main */
+  padding: 20px;
+  width: 100%; /* Take full width */
+  max-width: 700px; /* Max width for larger screens */
+}
+
+h1 {
+  font-size: 8vmin;
+  color: #283593; /* Deep blue for title */
+  margin-bottom: 20px;
+}
+
+/* Mode Selection Buttons */
+.mode-selection {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+.mode-selection button {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  background-image: linear-gradient(to right, #ffc107 0%, #ffa000 50%, #ffc107 100%); /* Orange gradient */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+.mode-selection button:hover {
+  background-position: right center;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
+}
+.mode-selection button.active {
+  background-image: linear-gradient(to right, #1976d2 0%, #0d47a1 50%, #1976d2 100%); /* Darker blue when active */
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+  transform: scale(1.05);
+  border: 2px solid white;
+}
+
+/* Scoreboard Styling */
+.scoreboard {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 20px;
+  font-size: 4vmin;
+  font-weight: 600;
+  color: #424242;
+  background-color: #f0f0f0;
+  padding: 15px 30px;
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.scoreboard div span {
+  color: #283593; /* Deep blue for scores */
+  font-size: 5vmin;
+  font-weight: 700;
+}
+.scoreboard #player-o-score-display {
+  color: #4caf50; /* Green for Player O */
+}
+.scoreboard #player-x-score-display {
+  color: #f44336; /* Red for Player X/Bot */
+}
+
+.container {
+  height: 65vmin; /* Slightly adjusted height for game container */
+  width: 100%; /* Use full width of main container */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.game {
+  height: 60vmin;
+  width: 60vmin;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5vmin;
+  justify-content: center;
+  align-items: center;
+  background-color: #81d4fa; /* Lighter blue for game board background */
+  padding: 1.5vmin; /* Padding inside the game board */
+  border-radius: 1.5rem; /* More rounded corners for the game board */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Stronger shadow */
+  position: relative; /* Crucial for positioning the winning line */
+  overflow: hidden; /* Hide parts of the line that go outside */
+}
+/* Box (Cell) Styling */
+.box {
+  height: 18vmin;
+  width: 18vmin;
+  border-radius: 1.2rem; /* Slightly more rounded boxes */
+  border: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Box shadow for depth */
+  font-size: 8vmin;
+  color: #d32f2f; /* Dark red for player O (will be overridden by JS) */
+  background-color: #ffeb3b; /* Vibrant yellow for boxes */
+  cursor: pointer;
+  transition: all 0.2s ease-in-out; /* Smooth hover effect */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+}
+
+.box:hover:not(:disabled) {
+  /* Apply hover only if not disabled */
+  background-color: #ffab00; /* Darker orange on hover */
+  transform: translateY(-3px); /* Slight lift effect */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.box:disabled {
+  cursor: not-allowed; /* Indicate that the box cannot be clicked */
+  opacity: 0.8; /* Slightly fade when disabled */
+}
+
+/* --- Winning Line Styling --- */
+#winning-line {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.7); /* Dark semi-transparent line */
+  border-radius: 5px;
+  z-index: 10; /* Ensure it's above the boxes */
+  transition: all 0.5s ease-in-out; /* Smooth transition for appearance */
+  pointer-events: none; /* Make it not interfere with clicks */
+  opacity: 1; /* Default visible, will be controlled by hide-line */
+}
+
+.hide-line {
+  opacity: 0 !important; /* Force hide line */
+}
+
+/* Horizontal Lines */
+/* Calculated based on 60vmin game, 1.5vmin padding, 1.5vmin gap, 18vmin box size */
+.line-horizontal-0 {
+  top: 10.1vmin;
+  left: 1.5vmin;
+  width: 57vmin;
+  height: 0.8vmin;
+}
+.line-horizontal-1 {
+  top: 29.6vmin;
+  left: 1.5vmin;
+  width: 57vmin;
+  height: 0.8vmin;
+}
+.line-horizontal-2 {
+  top: 49.1vmin;
+  left: 1.5vmin;
+  width: 57vmin;
+  height: 0.8vmin;
+}
+
+/* Vertical Lines */
+.line-vertical-0 {
+  top: 1.5vmin;
+  left: 10.1vmin;
+  height: 57vmin;
+  width: 0.8vmin;
+}
+.line-vertical-1 {
+  top: 1.5vmin;
+  left: 29.6vmin;
+  height: 57vmin;
+  width: 0.8vmin;
+}
+.line-vertical-2 {
+  top: 1.5vmin;
+  left: 49.1vmin;
+  height: 57vmin;
+  width: 0.8vmin;
+}
+
+/* Diagonal Lines */
+.line-diagonal-0 {
+  /* Top-Left to Bottom-Right */
+  top: 50%;
+  left: 50%;
+  width: calc(60vmin * 1.4142); /* Approx. sqrt(2) * game_width */
+  height: 0.8vmin;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.line-diagonal-1 {
+  /* Top-Right to Bottom-Left */
+  top: 50%;
+  left: 50%;
+  width: calc(60vmin * 1.4142); /* Approx. sqrt(2) * game_width */
+  height: 0.8vmin;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* Button Styling (New Game, Reset Game, Reset Scores) */
+button {
+  padding: 1.2rem 2.5rem; /* Increased padding */
+  font-size: 1.4rem; /* Larger font size */
+  color: white;
+  border-radius: 2rem; /* More rounded pill shape */
+  border: none;
+  cursor: pointer;
+  outline: none; /* Remove outline on focus */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* Button shadow */
+  transition: all 0.3s ease; /* Smooth transition for all properties */
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background-size: 200% auto; /* For gradient animation */
+}
+
+/* Specific styles for reset and new game buttons */
+#reset-game-btn,
+#new-btn {
+  background-image: linear-gradient(to right, #4caf50 0%, #388e3c 50%, #4caf50 100%); /* Green gradient */
+}
+
+#reset-game-btn:hover,
+#new-btn:hover {
+  background-position: right center; /* Move gradient on hover */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px); /* Slight lift */
+}
+
+#new-btn {
+  background-image: linear-gradient(to right, #2196f3 0%, #1976d2 50%, #2196f3 100%); /* Blue gradient for New Game */
+}
+
+#new-btn:hover {
+  background-position: right center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+#reset-scores-btn {
+  background-image: linear-gradient(to right, #f44336 0%, #d32f2f 50%, #f44336 100%); /* Red gradient for Reset Scores */
+}
+#reset-scores-btn:hover {
+  background-position: right center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 10vmin;
+  }
+  .scoreboard {
+    font-size: 3.5vmin;
+    gap: 20px;
+  }
+  .scoreboard div span {
+    font-size: 4.5vmin;
+  }
+  .game {
+    height: 70vmin;
+    width: 70vmin;
+    gap: 2vmin;
+  }
+  .box {
+    height: 22vmin;
+    width: 22vmin;
+    font-size: 10vmin;
+  }
+  button {
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+  }
+  #msg {
+    font-size: 8vmin;
+  }
+
+  /* Responsive line adjustments */
+  .line-horizontal-0 {
+    top: 12.5vmin;
+    left: 2vmin;
+    width: 66vmin;
+    height: 1vmin;
+  } /* Adjusted for 70vmin game */
+  .line-horizontal-1 {
+    top: 35vmin;
+    left: 2vmin;
+    width: 66vmin;
+    height: 1vmin;
+  }
+  .line-horizontal-2 {
+    top: 57.5vmin;
+    left: 2vmin;
+    width: 66vmin;
+    height: 1vmin;
+  }
+
+  .line-vertical-0 {
+    top: 2vmin;
+    left: 12.5vmin;
+    height: 66vmin;
+    width: 1vmin;
+  }
+  .line-vertical-1 {
+    top: 2vmin;
+    left: 35vmin;
+    height: 66vmin;
+    width: 1vmin;
+  }
+  .line-vertical-2 {
+    top: 2vmin;
+    left: 57.5vmin;
+    height: 66vmin;
+    width: 1vmin;
+  }
+
+  .line-diagonal-0,
+  .line-diagonal-1 {
+    width: calc(70vmin * 1.4142); /* Approx. sqrt(2) * game_width for responsive */
+    height: 1vmin;
+  }
+}
